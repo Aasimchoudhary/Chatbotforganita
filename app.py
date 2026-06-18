@@ -4,7 +4,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_community.vectorstores import FAISS
 from langchain_openai import OpenAIEmbeddings, ChatOpenAI
-from langchain.chains import RetrievalQA
+from langchain_classic.chains import RetrievalQA
 
 st.set_page_config(page_title='Book 1 Chatbot', page_icon='📘', layout='wide')
 st.title('📘 Book 1 AI Chatbot')
@@ -45,11 +45,14 @@ with st.sidebar:
     st.header('Book access')
     st.write('This chatbot is locked to Book 1 only.')
     st.write('Users cannot upload files or images.')
+    st.write('Use questions like: chapter 5 exercise 5 question 7')
     st.write('Original source PDF remains unchanged.')
-    st.write('If the PDF is scan-heavy, answer quality may depend on OCR quality.')
 
 qa_chain = build_chain(BOOK1_PATH)
-question = st.text_input('Ask a question from Book 1')
+question = st.text_input(
+    'Ask a question from Book 1',
+    placeholder='chapter 5 exercise 5 question 7'
+)
 
 if question:
     with st.spinner('Searching the book...'):
